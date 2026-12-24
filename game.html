@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#8d2344">
+  <meta name="description" content="Find the hidden love-note ornaments in a little Christmas game."><title>The Ornament Hunt — Our Little Christmas</title>
+  <link rel="stylesheet" href="css/style.css"><script src="js/script.js" defer></script>
+</head>
+<body class="inner-page game-page">
+  <div class="snow-layer" aria-hidden="true"></div><div class="sparkle-cursor" aria-hidden="true"></div><div class="ambient ambient-one" aria-hidden="true"></div><div class="ambient ambient-two" aria-hidden="true"></div>
+  <header class="topbar topbar-inner">
+    <a class="brand" href="index.html"><span class="brand-star">✦</span> our little christmas</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span aria-hidden="true">☰</span><span class="menu-label">Explore</span></button>
+    <nav id="main-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a><a href="memories.html">Memories</a><a href="letter.html">Letter</a><a href="surprises.html">Surprises</a><a href="game.html" aria-current="page">Game</a><a href="wish.html">Wish</a>
+      <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-label="Play Christmas music"><span class="music-icon" aria-hidden="true">♫</span><span class="music-label">Music</span></button>
+    </nav>
+  </header>
+  <main class="page-main">
+    <section class="hunt-section section-shell page-section">
+      <div class="section-heading"><p class="eyebrow">chapter four · one last little adventure</p><h1 class="page-title">The hidden <em>ornament hunt</em></h1><p class="section-intro">The Christmas tree borrowed five lines from my letter and hid them in its branches. Find every note, and the final chapter is yours.</p></div>
+      <div class="hunt-instructions"><span class="instruction-star">✦</span><p><strong>How to play:</strong> Tap ornaments on the tree. Five are hiding a love note. The rest are just being festive. You have three hints—take your time, there's no clock.</p></div>
+      <div class="hunt-status">
+        <p class="hunt-count">Found <strong id="found-count">0</strong><span> / 5 keepsakes</span></p>
+        <p class="hunt-attempts">Ornaments checked: <strong id="attempt-count">0</strong></p>
+        <button class="text-button hint-button" id="use-hint" type="button">Use a hint <span id="hint-count">3 left</span></button>
+      </div>
+      <div class="hunt-scene" id="hunt-scene" aria-label="Christmas tree decorated with clickable ornaments">
+        <div class="scene-snow scene-snow-one"></div><div class="scene-snow scene-snow-two"></div>
+        <div class="hunt-tree"><span class="hunt-star">✦</span><span class="hunt-layer hunt-layer-one"></span><span class="hunt-layer hunt-layer-two"></span><span class="hunt-layer hunt-layer-three"></span><span class="hunt-trunk"></span></div>
+        <button class="hunt-ornament" style="--x:50%;--y:17%" type="button" aria-label="Check this ornament">♡</button>
+        <button class="hunt-ornament" style="--x:39%;--y:27%" type="button" aria-label="Check this ornament">✧</button>
+        <button class="hunt-ornament" style="--x:61%;--y:28%" type="button" aria-label="Check this ornament">●</button>
+        <button class="hunt-ornament" style="--x:32%;--y:39%" type="button" aria-label="Check this ornament">✦</button>
+        <button class="hunt-ornament" style="--x:49%;--y:39%" type="button" aria-label="Check this ornament">♡</button>
+        <button class="hunt-ornament" style="--x:68%;--y:40%" type="button" aria-label="Check this ornament">✧</button>
+        <button class="hunt-ornament" style="--x:25%;--y:52%" type="button" aria-label="Check this ornament">●</button>
+        <button class="hunt-ornament" style="--x:40%;--y:53%" type="button" aria-label="Check this ornament">♡</button>
+        <button class="hunt-ornament" style="--x:58%;--y:53%" type="button" aria-label="Check this ornament">✦</button>
+        <button class="hunt-ornament" style="--x:75%;--y:53%" type="button" aria-label="Check this ornament">●</button>
+        <button class="hunt-ornament" style="--x:34%;--y:66%" type="button" aria-label="Check this ornament">✧</button>
+        <button class="hunt-ornament" style="--x:50%;--y:67%" type="button" aria-label="Check this ornament">●</button>
+        <button class="hunt-ornament" style="--x:66%;--y:66%" type="button" aria-label="Check this ornament">♡</button>
+        <button class="hunt-ornament" style="--x:43%;--y:77%" type="button" aria-label="Check this ornament">✦</button>
+        <button class="hunt-ornament" style="--x:58%;--y:78%" type="button" aria-label="Check this ornament">✧</button>
+        <span class="hunt-board-caption">every little light is a memory of us</span>
+      </div>
+      <p class="hunt-message" id="hunt-message" aria-live="polite">The tree is all yours. Pick an ornament to see if it has a note from me.</p>
+      <div class="hunt-win" id="hunt-win" hidden>
+        <span class="win-sparkle">✧　♥　✧</span><h2>You found every little <em>love note!</em></h2>
+        <p>Turns out my favorite treasure was never hidden—it's you. Your final Christmas wish is ready.</p>
+        <a class="button button-primary" href="wish.html">Unwrap your final wish <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hunt-controls"><button class="button button-outline" id="reset-hunt" type="button">Shuffle & play again <span aria-hidden="true">↻</span></button><p id="best-score" class="best-score"></p></div>
+    </section>
+    <nav class="journey-nav section-shell" aria-label="Continue the story"><a href="surprises.html">← Back to the surprises</a><span>chapter 4 of 5</span><a class="next-chapter" href="wish.html">Final chapter: our wish <span aria-hidden="true">→</span></a></nav>
+  </main>
+  <footer class="footer"><span>for my favorite girl, with all my love</span><span>✦</span><span>merry christmas</span></footer>
+  <audio id="background-music" src="music/christmas.mp3" preload="none" loop></audio>
+</body>
+</html>
