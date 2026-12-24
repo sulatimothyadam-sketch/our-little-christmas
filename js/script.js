@@ -151,6 +151,20 @@
     lightbox.addEventListener('click', (event) => {
       if (event.target === lightbox) closeLightbox();
     });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !lightbox.hidden) closeLightbox();
+    });
+    document.querySelectorAll('.surprise-photo-open').forEach((button) => {
+      button.addEventListener('click', () => {
+        const image = button.querySelector('.surprise-photo');
+        if (image.naturalWidth <= 1) return;
+        document.getElementById('lightbox-image').src = image.currentSrc || image.src;
+        document.getElementById('lightbox-image').alt = image.alt;
+        document.getElementById('lightbox-caption').textContent = button.closest('.surprise-card').querySelector('h2').textContent;
+        lightbox.hidden = false;
+        document.body.style.overflow = 'hidden';
+      });
+    });
   }
 
   const letterParagraphs = [
@@ -230,7 +244,7 @@
       reveal.hidden = !opened;
       button.classList.toggle('is-open', opened);
       button.setAttribute('aria-expanded', String(opened));
-      window.setTimeout(() => reveal.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' }), 80);
+      if (opened) window.setTimeout(() => reveal.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' }), 80);
       createHeartFromElement(button);
     });
   }
@@ -242,12 +256,13 @@
       const opened = reveal.hidden;
       reveal.hidden = !opened;
       button.setAttribute('aria-expanded', String(opened));
-      button.classList.remove('is-loved');
-      void button.offsetWidth;
-      button.classList.add('is-loved');
-      window.setTimeout(() => reveal.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' }), 80);
-      createHeartFromElement(button);
-      window.setTimeout(() => button.classList.remove('is-loved'), 500);
+      button.classList.toggle('is-loved', opened);
+      if (opened) {
+        void button.offsetWidth;
+        window.setTimeout(() => reveal.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' }), 80);
+        createHeartFromElement(button);
+        window.setTimeout(() => button.classList.remove('is-loved'), 500);
+      }
     });
   }
 
@@ -262,9 +277,15 @@
       'I want more calls, games, random gala, late-night kwentos, and ordinary days na masaya kasi magkasama tayo.'
     ];
     let previousNote = -1;
+    let starAnimationTimer;
     tapStar.addEventListener('click', () => {
       starReveal.hidden = false;
       tapStar.setAttribute('aria-expanded', 'true');
+      tapStar.classList.remove('is-shining');
+      void tapStar.offsetWidth;
+      tapStar.classList.add('is-shining');
+      window.clearTimeout(starAnimationTimer);
+      starAnimationTimer = window.setTimeout(() => tapStar.classList.remove('is-shining'), 900);
       let nextNote;
       do { nextNote = Math.floor(Math.random() * starNotes.length); } while (starNotes.length > 1 && nextNote === previousNote);
       previousNote = nextNote;

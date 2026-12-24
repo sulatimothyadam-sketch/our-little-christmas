@@ -20,10 +20,10 @@
       <div class="section-heading"><p class="eyebrow">chapter three · a little playful magic</p><h1 class="page-title">A few little <em>surprises</em></h1><p class="section-intro">The letter was the serious part. This chapter is for smiles: tap the present, wake up the heart, and uncover a tiny secret.</p></div>
       <div class="surprise-grid">
         <article class="surprise-card gift-card">
-          <div class="card-icon gift-icon-wrap"><button class="gift" id="gift" type="button" aria-label="Open the Christmas present" aria-expanded="false"><span class="gift-lid"><i></i></span><span class="gift-box"><i></i></span><span class="gift-bow">♡</span></button></div>
+          <div class="card-icon gift-icon-wrap"><button class="gift" id="gift" type="button" aria-label="Open the Christmas present" aria-expanded="false"><span class="gift-lid"><i></i></span><span class="gift-box"><i></i></span><span class="gift-paper" aria-hidden="true">♥</span><span class="gift-bow">♡</span></button></div>
           <h2>A present for you</h2><p class="card-hint">I tucked a little thank-you inside.</p>
           <div class="surprise-reveal" id="gift-reveal" hidden>
-            <div class="surprise-photo-wrap"><span class="surprise-photo-fallback" aria-hidden="true">♡</span><img class="surprise-photo" src="pictures/photo1.jpeg" alt="One of our favorite moments together" loading="lazy"></div>
+            <div class="surprise-photo-wrap"><button class="surprise-photo-open" type="button" aria-label="View our present photo"><span class="surprise-photo-fallback" aria-hidden="true">♡</span><img class="surprise-photo" src="pictures/photo1.jpeg" alt="One of our favorite moments together" loading="lazy"><span class="photo-zoom-cue">tap to see it closer</span></button></div>
             <p class="surprise-message" id="gift-message" aria-live="polite">Baby ko, I notice the little things you do—the check-ins, the random kwentos, the time you make for me. Kahit simpleng usap lang, napapagaan mo yung araw ko. Thank you for showing up as you. I don't take any of it for granted.</p>
             <p class="surprise-signature">— Theo</p>
           </div>
@@ -32,7 +32,7 @@
           <div class="card-icon"><button class="tap-heart" id="tap-heart" type="button" aria-label="Open the heart's message" aria-expanded="false">♡</button></div>
           <h2>A little heart-to-heart</h2><p class="card-hint">For the days you don't feel okay, too.</p>
           <div class="surprise-reveal" id="heart-reveal" hidden>
-            <div class="surprise-photo-wrap"><span class="surprise-photo-fallback" aria-hidden="true">♥</span><img class="surprise-photo" src="pictures/photo2.jpeg" alt="A sweet memory of us" loading="lazy"></div>
+            <div class="surprise-photo-wrap"><button class="surprise-photo-open" type="button" aria-label="View our heart photo"><span class="surprise-photo-fallback" aria-hidden="true">♥</span><img class="surprise-photo" src="pictures/photo2.jpeg" alt="A sweet memory of us" loading="lazy"><span class="photo-zoom-cue">tap to see it closer</span></button></div>
             <p class="surprise-message" id="heart-message" aria-live="polite">Baby, you don't have to pretend you're okay with me. I'm sorry for the times I made you feel unheard. I want to keep listening, understand you better, and be beside you on the hard days—not only the happy ones. I may not always find the perfect words, but I want to keep trying.</p>
             <p class="surprise-signature">— Theo</p>
           </div>
@@ -41,7 +41,7 @@
           <div class="card-icon"><button class="tap-star" id="tap-star" type="button" aria-label="Open a star's love note" aria-expanded="false">✦</button></div>
           <h2>A wish from my star</h2><p class="card-hint">A little note about the future I hope we share.</p>
           <div class="surprise-reveal" id="star-reveal" hidden>
-            <div class="surprise-photo-wrap"><span class="surprise-photo-fallback" aria-hidden="true">✦</span><img class="surprise-photo" src="pictures/photo3.jpeg" alt="A memory I want to keep close" loading="lazy"></div>
+            <div class="surprise-photo-wrap"><button class="surprise-photo-open" type="button" aria-label="View our star photo"><span class="surprise-photo-fallback" aria-hidden="true">✦</span><img class="surprise-photo" src="pictures/photo3.jpeg" alt="A memory I want to keep close" loading="lazy"><span class="photo-zoom-cue">tap to see it closer</span></button></div>
             <p class="surprise-message" id="star-message" aria-live="polite">I don't see you as someone who just passed through my life. Gusto kong makasama ka sa ordinary days, cheer for your dreams, and keep making memories—calls, games, random gala, and more Christmases. I can't promise perfect, but I want my actions to keep showing you that I choose you.</p>
             <p class="surprise-signature">— Theo</p>
           </div>
@@ -53,6 +53,7 @@
     <nav class="journey-nav section-shell" aria-label="Continue the story"><a href="letter.html">← Back to my letter</a><span>chapter 3 of 5</span><a class="next-chapter" href="game.html">Next chapter: let's play <span aria-hidden="true">→</span></a></nav>
   </main>
   <footer class="footer"><span>for my favorite girl, with all my love</span><span>✦</span><span>merry christmas</span></footer>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Surprise photo" hidden><button class="lightbox-close" type="button" aria-label="Close photo">×</button><figure><img id="lightbox-image" src="" alt=""><figcaption id="lightbox-caption"></figcaption></figure></div>
   <audio id="background-music" src="music/christmas.mp3" preload="none" loop></audio>
 </body>
 </html>
